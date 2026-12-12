@@ -25,5 +25,17 @@ provisioner:
     side_effect: ../default/side_effect.yml
     verify: ../default/verify.yml
     cleanup: ../default/cleanup.yml
+scenario:
+  test_sequence:
+    - dependency
+    - syntax
+    - create
+    - prepare
+    - converge
+    - idempotence
+    - side_effect
+    - verify
+    - cleanup
+    - destroy
 
 ...
