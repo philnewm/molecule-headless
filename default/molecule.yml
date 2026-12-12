@@ -1,5 +1,8 @@
 ---
 
+driver:
+  provider:
+    name: libvirt
 ansible:
   cfg:
     diff:

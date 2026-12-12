@@ -28,7 +28,7 @@ provisioner:
       fact_caching_timeout: 3600
       host_key_checking: false
       fact_caching: jsonfile
-      fact_caching_connection: /tmp/ansible_fact_cache
+      fact_caching_connection: ${MOLECULE_EPHEMERAL_DIRECTORY}/fact_cache
     connection:
       pipelining: true
     env:
@@ -55,7 +55,6 @@ playbooks:
 verifier:
   name: ansible
 scenario:
-  name: default
   test_sequence:
     - dependency
     - syntax

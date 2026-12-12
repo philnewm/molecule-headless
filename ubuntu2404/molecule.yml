@@ -1,13 +1,12 @@
 ---
 
 driver:
-  name: vagrant
   provider:
     name: virtualbox
 platforms:
-  - name: ubuntu2604
-    box: cloudsoe/ubuntu-26.04
-    box_url: https://boxes.cloudsoe.com/cloudsoe/ubuntu-26.04.json
+  - name: ubuntu2404
+    box: cloudsoe/ubuntu-24.04
+    box_url: "https://boxes.cloudsoe.com/cloudsoe/boxes/ubuntu-24.04/202611.14.0/ubuntu-24.04-amd64-virtualbox.box"
     memory: 4096
     cpus: 4
     interfaces:
@@ -17,25 +16,5 @@ platforms:
         ip: "192.168.56.10"
     groups:
       - client
-provisioner:
-  playbooks:
-    create: ../default/create.yml
-    prepare: ../default/prepare.yml
-    converge: ../default/converge.yml
-    side_effect: ../default/side_effect.yml
-    verify: ../default/verify.yml
-    cleanup: ../default/cleanup.yml
-scenario:
-  test_sequence:
-    - dependency
-    - syntax
-    - create
-    - prepare
-    - converge
-    - idempotence
-    - side_effect
-    - verify
-    - cleanup
-    - destroy
 
 ...
