@@ -17,5 +17,13 @@ platforms:
         ip: "192.168.56.10"
     groups:
       - client
+provisioner:
+  playbooks:
+    create: ../default/create.yml
+    prepare: ../default/prepare.yml
+    converge: ../default/converge.yml
+    side_effect: ../default/side_effect.yml
+    verify: ../default/verify.yml
+    cleanup: ../default/cleanup.yml
 
 ...
