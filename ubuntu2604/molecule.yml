@@ -1,0 +1,21 @@
+---
+
+driver:
+  name: vagrant
+  provider:
+    name: virtualbox
+platforms:
+  - name: ubuntu2404
+    box: cloudsoe/ubuntu-24.04
+    box_url: https://boxes.cloudsoe.com/cloudsoe/ubuntu-24.04.json
+    memory: 4096
+    cpus: 4
+    interfaces:
+      - auto_config: true
+        network_name: private_network
+        type: "static"
+        ip: "192.168.56.10"
+    groups:
+      - client
+
+...
