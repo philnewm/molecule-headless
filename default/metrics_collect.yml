@@ -1,0 +1,18 @@
+---
+
+- name: Stop VM performance monitoring
+  become: true
+  ansible.builtin.systemd_service:
+    name: molecule-vmstat.service
+    state: stopped
+  failed_when: false
+
+- name: Fetch VM performance metrics
+  become: true
+  ansible.builtin.fetch:
+    src: /var/tmp/molecule-vmstat.log
+    dest: "{{ lookup('ansible.builtin.env', 'MOLECULE_PROJECT_DIRECTORY') }}/ci-metrics/{{ inventory_hostname }}-vmstat.log"
+    flat: true
+    fail_on_missing: false
+
+...

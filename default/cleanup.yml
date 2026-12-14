@@ -7,6 +7,11 @@
     - name: Gather package facts
       ansible.builtin.package_facts:
 
+    - name: Collect performance diagnostics
+      ansible.builtin.include_tasks:
+        file: metrics_collect.yml
+      when: lookup('ansible.builtin.env', 'MOLECULE_METRICS') == '1'
+
   tasks:
     # TODO check if VM even exists
     - name: Read meta/main.yml from the role directory

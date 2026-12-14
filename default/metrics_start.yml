@@ -1,0 +1,39 @@
+---
+
+- name: Collect VM hardware information
+  loop:
+    - "uname -a"
+    - "lscpu"
+    - "free -h"
+    - "lsblk -o NAME,SIZE,FSTYPE,ROTA"
+    - "df -h"
+  ansible.builtin.command:
+    cmd: "{{ item }}"
+  register: vm_hardware_info
+  changed_when: false
+  failed_when: false
+
+- name: Display VM hardware information
+  loop: "{{ vm_hardware_info.results }}"
+  loop_control:
+    label: "{{ item.item }}"
+  ansible.builtin.debug:
+    msg: "{{ item.stdout_lines }}"
+
+- name: Start VM performance monitoring
+  become: true
+  ansible.builtin.command:
+    argv:
+      - systemd-run
+      - --unit=molecule-vmstat
+      - --property=RuntimeMaxSec=90min
+      - --property=StandardOutput=append:/var/tmp/molecule-vmstat.log
+      - --setenv=TZ=UTC
+      - /usr/bin/stdbuf
+      - -oL
+      - /usr/bin/vmstat
+      - -w
+      - -t
+      - "5"
+
+...

@@ -36,4 +36,9 @@
       ansible.builtin.include_tasks:
         file: vm_adjust.yml
 
+    - name: Include performance diagnostics
+      ansible.builtin.include_tasks:
+        file: metrics_start.yml
+      when: lookup('ansible.builtin.env', 'MOLECULE_METRICS') == '1'
+
 ...
