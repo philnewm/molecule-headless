@@ -7,6 +7,11 @@
     - "free -h"
     - "lsblk -o NAME,SIZE,FSTYPE,ROTA"
     - "df -h"
+    - "cat /proc/cmdline"
+    - "grep . /sys/devices/system/cpu/{possible,present,online,offline}"
+    - "grep . /sys/devices/system/clocksource/clocksource0/*"
+    - "date -u"
+    - "cat /proc/uptime"
   ansible.builtin.command:
     cmd: "{{ item }}"
   register: vm_hardware_info

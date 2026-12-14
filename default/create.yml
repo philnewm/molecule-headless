@@ -39,17 +39,20 @@
           with_items: "{{ server.results }}"
           register: instance_config_dict
 
-        # - name: Create initial snapshot per instance
-        #   when: molecule_yml.driver.snapshot is defined
-        #   loop: "{{ instance_config_dict.results }}"
-        #   ansible.builtin.command:
-        #     cmd: "vagrant snapshot save {{ item.item.Host }} {{ molecule_yml.driver.snapshot}}"
-        #   args:
-        #     chdir: "{{ lookup('env', 'MOLECULE_EPHEMERAL_DIRECTORY') }}"
-        #   register: result
-        #   loop_control:
-        #     label: "{{ item.item.Host }}"
-        #   changed_when: result.rc == 0
+        - name: Collect VirtualBox VM configuration
+          ansible.builtin.shell: |
+            VBoxManage list runningvms |
+            sed -n 's/.*{\([^}]*\)}$/\1/p' |
+            while IFS= read -r uuid; do
+              VBoxManage showvminfo "$uuid" |
+                grep -Ei 'CPU|APIC|Paravirt|HPET|RTC|Guest OS'
+            done
+          register: virtualbox_info
+          changed_when: false
+
+        - name: Show VirtualBox VM configuration
+          ansible.builtin.debug:
+            var: virtualbox_info.stdout_lines
 
         - name: Convert instance config dict to a list
           ansible.builtin.set_fact:
