@@ -16,5 +16,8 @@ platforms:
         ip: "192.168.56.10"
     groups:
       - client
+    provider_raw_config_args:
+      - "customize ['modifyvm', :id, '--ioapic', 'on']"
+      - "customize ['modifyvm', :id, '--paravirt-provider', 'kvm']"
 
 ...
