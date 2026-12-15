@@ -7,8 +7,8 @@
     state: "absent"
     autoremove: true
 
-- name: Disable auto updates on ubuntu
-  when: ansible_facts.distribution | lower == "ubuntu"
+- name: Disable auto upgrades on debian based distros
+  when: ansible_facts.os_family | lower == "debian"
   block:
     - name: Disable unattended upgrades
       become: true
